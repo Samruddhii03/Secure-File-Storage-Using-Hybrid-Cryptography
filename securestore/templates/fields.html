@@ -1,0 +1,25 @@
+{% macro file_field(name, label, hint, accept='') %}
+<div class="field">
+  <label for="{{ name }}">{{ label }}</label>
+  <div class="drop">
+    <input type="file" id="{{ name }}" name="{{ name }}" {% if accept %}accept="{{ accept }}"{% endif %} required aria-describedby="{{ name }}-hint">
+    <span class="drop-text" id="{{ name }}-hint" data-empty="{{ hint }}">{{ hint }}</span>
+  </div>
+</div>
+{% endmacro %}
+
+{% macro passphrase_field(name, label, autocomplete, hint='', min_length=0) %}
+<div class="field">
+  <label for="{{ name }}">{{ label }}</label>
+  <div class="secret">
+    <input type="password" id="{{ name }}" name="{{ name }}" autocomplete="{{ autocomplete }}" required
+      {% if min_length %}minlength="{{ min_length }}"{% endif %} {% if hint %}aria-describedby="{{ name }}-hint"{% endif %}>
+    <button type="button" class="show" data-shows="{{ name }}" hidden>Show</button>
+  </div>
+  {% if hint %}<p class="hint" id="{{ name }}-hint">{{ hint }}</p>{% endif %}
+</div>
+{% endmacro %}
+
+{% macro notice(text, kind='error') %}
+{% if text %}<p class="notice {{ kind }}" role="{{ 'alert' if kind == 'error' else 'status' }}">{{ text }}</p>{% endif %}
+{% endmacro %}

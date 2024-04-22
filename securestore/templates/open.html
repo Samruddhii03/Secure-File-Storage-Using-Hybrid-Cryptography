@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% from 'fields.html' import file_field, passphrase_field, notice %}
+{% block title %}Open {{ file.name }}{% endblock %}
+{% block main %}
+<div class="narrow">
+  <p><a href="{{ url_for('home') }}">Back to files</a></p>
+  <h1 class="filename">{{ file.name }}</h1>
+  {% if not file.damaged %}<p class="lead">{{ file.size|filesize }}, stored {{ file.stored.strftime('%d %b %Y, %H:%M UTC') }}</p>{% endif %}
+  {{ notice(error) }}
+  <section class="panel">
+    <h2>{{ 'Try another key file' if refused else 'Unlock and download' }}</h2>
+    <form method="post" enctype="multipart/form-data" data-busy="Checking and decrypting…" data-done="Download started. The signature is valid, so the file is unchanged.">
+      {{ file_field('key_file', 'Your key file', 'Drop or browse for the .sfskey file', '.sfskey') }}
+      {{ passphrase_field('passphrase', 'Passphrase', 'current-password') }}
+      <button class="primary">Decrypt and download</button>
+      <p class="notice success" role="status" hidden></p>
+    </form>
+  </section>
+</div>
+{% endblock %}

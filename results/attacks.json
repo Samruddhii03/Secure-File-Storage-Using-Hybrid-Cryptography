@@ -1,0 +1,29 @@
+{
+  "encryption only": {
+    "change one byte of the content": "opened: salary.txt, 'Salary for March: 90000 rupees'",
+    "change the name of the file": "opened: budget.txt, 'Salary for March: 50000 rupees'",
+    "cut off the end": "opened: salary.txt, 'Salary for March: 50000'",
+    "swap two of the user's files": "opened: minutes.txt, 'Minutes of the meeting in March'",
+    "replace the file with a forged one": "opened: salary.txt, 'Salary for March: 10 rupees'",
+    "open it with another key": "refused",
+    "open the key file with a wrong passphrase": "refused"
+  },
+  "with GCM tag": {
+    "change one byte of the content": "refused",
+    "change the name of the file": "refused",
+    "cut off the end": "refused",
+    "swap two of the user's files": "opened: minutes.txt, 'Minutes of the meeting in March'",
+    "replace the file with a forged one": "opened: salary.txt, 'Salary for March: 10 rupees'",
+    "open it with another key": "refused",
+    "open the key file with a wrong passphrase": "refused"
+  },
+  "with GCM and signature": {
+    "change one byte of the content": "refused",
+    "change the name of the file": "refused",
+    "cut off the end": "refused",
+    "swap two of the user's files": "refused",
+    "replace the file with a forged one": "refused",
+    "open it with another key": "refused",
+    "open the key file with a wrong passphrase": "refused"
+  }
+}

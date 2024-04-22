@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% from 'fields.html' import file_field, passphrase_field, notice %}
+{% block title %}Files{% endblock %}
+{% block main %}
+<h1>Stored files</h1>
+<p class="lead">Files are encrypted before they are saved. Only the key file they were stored with can open them.</p>
+{{ notice(error) }}
+{% if added %}{{ notice('Stored ' ~ added.name ~ '. You need the same key file to open it again.', 'success') }}{% endif %}
+<div class="columns">
+  <section class="panel" aria-labelledby="store-title">
+    <h2 id="store-title">Store a file</h2>
+    <form action="{{ url_for('store') }}" method="post" enctype="multipart/form-data" data-busy="Encrypting…">
+      {{ file_field('file', 'File', 'Drop a file here or browse, up to ' ~ max_mb ~ ' MB') }}
+      {{ file_field('key_file', 'Your key file', 'Drop or browse for the .sfskey file', '.sfskey') }}
+      {{ passphrase_field('passphrase', 'Passphrase', 'current-password') }}
+      <button class="primary">Encrypt and store</button>
+    </form>
+    <p class="hint">No key file yet? <a href="{{ url_for('key') }}">Create one first.</a></p>
+  </section>
+  <section aria-labelledby="list-title">
+    <h2 id="list-title">In storage{% if files %} <span class="count">{{ files|length }}</span>{% endif %}</h2>
+    {% if files %}
+    <ul class="files">
+      {% for file in files %}
+      <li {% if added and file.id == added.id %}class="new"{% endif %}>
+        <div class="about">
+          <span class="name">{{ file.name }}</span>
+          <span class="details">
+            {%- if file.damaged %}Cannot be read. ID {{ file.id[:8] }}
+            {%- else %}{{ file.size|filesize }}, stored {{ file.stored.strftime('%d %b %Y, %H:%M UTC') }}{% endif -%}
+          </span>
+        </div>
+        {% if not file.damaged %}<a class="button" href="{{ url_for('open_file', file_id=file.id) }}">Open<span class="sr"> {{ file.name }}</span></a>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="hint">Names and dates in this list are only checked when you open the file.</p>
+    {% else %}
+    <div class="empty">
+      <p>Nothing stored yet.</p>
+      <ol>
+        <li><a href="{{ url_for('key') }}">Create a key file</a> and keep it safe.</li>
+        <li>Choose a file and encrypt it with your key file.</li>
+        <li>Come back with the key file to open it.</li>
+      </ol>
+    </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

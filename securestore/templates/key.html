@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% from 'fields.html' import passphrase_field, notice %}
+{% block title %}Create a key file{% endblock %}
+{% block main %}
+<div class="narrow">
+  <h1>Create a key file</h1>
+  <p class="lead">The key file opens everything you store with it. It is locked with a passphrase and downloaded to your computer. The server keeps no copy.</p>
+  {{ notice(error) }}
+  <section class="panel">
+    <form method="post" data-busy="Creating keys…" data-done="Key file downloaded as my-key.sfskey. Make a second copy of it now.">
+      {{ passphrase_field('passphrase', 'Passphrase', 'new-password', 'At least ' ~ min_length ~ ' characters. Four or five random words work well.', min_length) }}
+      {{ passphrase_field('repeat', 'Repeat the passphrase', 'new-password') }}
+      <button class="primary">Create and download</button>
+      <p class="notice success" role="status" hidden></p>
+    </form>
+  </section>
+  <p class="notice warning">If you lose the key file or forget the passphrase, your stored files cannot be opened again. There is no reset.</p>
+</div>
+{% endblock %}

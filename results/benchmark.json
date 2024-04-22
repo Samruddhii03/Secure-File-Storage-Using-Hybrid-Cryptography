@@ -1,0 +1,127 @@
+{
+  "machine": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel, Windows",
+  "python": "3.11.9",
+  "cryptography": "51.0.1",
+  "sizes": {
+    "1 KB": {
+      "hybrid": {
+        "runs": 5,
+        "encrypt_ms": {
+          "median": 2.61,
+          "min": 2.43,
+          "max": 2.82
+        },
+        "decrypt_ms": {
+          "median": 2.54,
+          "min": 2.41,
+          "max": 2.99
+        },
+        "stored_bytes": 2107
+      },
+      "RSA alone": {
+        "runs": 5,
+        "encrypt_ms": {
+          "median": 0.32,
+          "min": 0.31,
+          "max": 0.46
+        },
+        "decrypt_ms": {
+          "median": 10.21,
+          "min": 9.45,
+          "max": 14.23
+        },
+        "stored_bytes": 1536
+      }
+    },
+    "10 KB": {
+      "hybrid": {
+        "runs": 5,
+        "encrypt_ms": {
+          "median": 2.5,
+          "min": 2.43,
+          "max": 2.9
+        },
+        "decrypt_ms": {
+          "median": 2.51,
+          "min": 2.44,
+          "max": 2.83
+        },
+        "stored_bytes": 11324
+      },
+      "RSA alone": {
+        "runs": 5,
+        "encrypt_ms": {
+          "median": 2.19,
+          "min": 1.96,
+          "max": 3.24
+        },
+        "decrypt_ms": {
+          "median": 103.13,
+          "min": 93.92,
+          "max": 116.2
+        },
+        "stored_bytes": 12672
+      }
+    },
+    "100 KB": {
+      "hybrid": {
+        "runs": 5,
+        "encrypt_ms": {
+          "median": 2.88,
+          "min": 2.73,
+          "max": 3.53
+        },
+        "decrypt_ms": {
+          "median": 2.85,
+          "min": 2.57,
+          "max": 3.06
+        },
+        "stored_bytes": 103485
+      },
+      "RSA alone": {
+        "runs": 5,
+        "encrypt_ms": {
+          "median": 38.94,
+          "min": 21.44,
+          "max": 106.05
+        },
+        "decrypt_ms": {
+          "median": 2287.71,
+          "min": 1567.93,
+          "max": 2816.25
+        },
+        "stored_bytes": 124032
+      }
+    },
+    "1 MB": {
+      "hybrid": {
+        "runs": 5,
+        "encrypt_ms": {
+          "median": 10.42,
+          "min": 9.25,
+          "max": 33.58
+        },
+        "decrypt_ms": {
+          "median": 9.98,
+          "min": 7.84,
+          "max": 29.59
+        },
+        "stored_bytes": 1049662
+      },
+      "RSA alone": {
+        "runs": 2,
+        "encrypt_ms": {
+          "median": 458.51,
+          "min": 384.43,
+          "max": 532.58
+        },
+        "decrypt_ms": {
+          "median": 26372.61,
+          "min": 25044.11,
+          "max": 27701.11
+        },
+        "stored_bytes": 1266432
+      }
+    }
+  }
+}
