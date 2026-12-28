@@ -4,6 +4,7 @@ from securestore.keys import create_identity, save_key_file
 
 PASSPHRASE = "correct horse battery"
 
+
 @pytest.fixture(scope="session")
 def owner():
     return create_identity()
